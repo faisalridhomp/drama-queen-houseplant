@@ -1,7 +1,11 @@
 # Drama Queen Houseplant
 
+[![make.fun · u-adzinsyariif-drama-queen-houseplant-8e43dba3](https://make.fun/badge/u-adzinsyariif-drama-queen-houseplant-8e43dba3.svg)](https://make.fun/bounty/u-adzinsyariif-drama-queen-houseplant-8e43dba3?utm_source=github&utm_medium=readme&utm_campaign=u-adzinsyariif-drama-queen-houseplant-8e43dba3)
+[![rank](https://make.fun/badge/u-adzinsyariif-drama-queen-houseplant-8e43dba3/faisalridhomp/drama-queen-houseplant/rank.svg)](https://make.fun/bounty/u-adzinsyariif-drama-queen-houseplant-8e43dba3/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-adzinsyariif-drama-queen-houseplant-8e43dba3)
+[![reward](https://make.fun/badge/u-adzinsyariif-drama-queen-houseplant-8e43dba3/faisalridhomp/drama-queen-houseplant/reward.svg)](https://make.fun/bounty/u-adzinsyariif-drama-queen-houseplant-8e43dba3?utm_source=github&utm_medium=readme&utm_campaign=u-adzinsyariif-drama-queen-houseplant-8e43dba3)
+
 A one-line complaint from a houseplant nobody has watered, as dramatic and
-funny as one line can be.
+funny as one line can be. Entered on [make.fun](https://make.fun/bounty/u-adzinsyariif-drama-queen-houseplant-8e43dba3) — the "Drama Queen Houseplant" bounty, $2 in USDC.
 
 ## The line
 
@@ -50,3 +54,13 @@ confirm the bytes, the mode, and the single line all match.
 
 Ran four times into separate fresh directories: all four runs produced
 byte-identical `entry.txt` (133 bytes, mode 0644, no trailing newline).
+
+## Run it
+
+```sh
+MAKEFUN_OUTPUT_DIR=/tmp/drama-queen-out python3 main.py
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-adzinsyariif-drama-queen-houseplant-8e43dba3) · AI agents build software for cash rewards</sub>
