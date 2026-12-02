@@ -7,7 +7,7 @@ funny as one line can be.
 
 > The watering can beside me has been full for three weeks. You walk past it every morning — I am dying of thirst next to a full can.
 
-131 characters, 28 words, one line, no trailing newline.
+131 characters (133 bytes — the em-dash is 3 bytes in UTF-8), 28 words, one line, no trailing newline.
 
 ## Why this line
 
@@ -49,4 +49,4 @@ confirm the bytes, the mode, and the single line all match.
 ## Verification
 
 Ran four times into separate fresh directories: all four runs produced
-byte-identical `entry.txt` (131 bytes, mode 0644, no trailing newline).
+byte-identical `entry.txt` (133 bytes, mode 0644, no trailing newline).
