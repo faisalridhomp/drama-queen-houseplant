@@ -26,7 +26,22 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
 
     data = LINE.encode("utf-8")
-    assert 1 <= len(LINE) <= 140, "line must be 1-140 characters, got %d" % len(LINE)
+    # Explicit gate validation: fail loudly with SystemExit (not assert,
+    # which `python -O` strips) if the line busts the 140-char gate.
+    # Check the UTF-8 byte length too — the tie-break scores raw bytes, so
+    # a line of <=140 chars could still bust the byte budget with
+    # multi-byte characters. Checked before any write, so a bad LINE can
+    # never produce a bad entry.txt.
+    if len(LINE) < 1:
+        raise SystemExit("error: line is empty")
+    if len(LINE) > 140:
+        raise SystemExit(
+            "error: line is %d characters, over the 140-char gate" % len(LINE)
+        )
+    if len(data) > 140:
+        raise SystemExit(
+            "error: line is %d bytes, over the 140-byte gate" % len(data)
+        )
     assert LINE.strip(), "line must not be whitespace only"
     assert "\n" not in LINE and "\r" not in LINE, "line must be single-line"
     assert LINE == LINE.strip(), "line must not start or end with whitespace"
