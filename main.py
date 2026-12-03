@@ -12,8 +12,17 @@ LINE = "You named me after your grandmother, then let me die of thirst in her ho
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("OUTPUT_DIR")
+    if not out_dir:
+        raise SystemExit("error: neither MAKEFUN_OUTPUT_DIR nor OUTPUT_DIR is set")
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+    except OSError as exc:
+        raise SystemExit("error: cannot create output dir %r: %s" % (out_dir, exc))
+    if not os.path.isdir(out_dir):
+        raise SystemExit("error: output path %r is not a directory" % out_dir)
+    if not os.access(out_dir, os.W_OK):
+        raise SystemExit("error: output dir %r is not writable" % out_dir)
     path = os.path.join(out_dir, "entry.txt")
 
     data = LINE.encode("utf-8")
@@ -36,6 +45,10 @@ def main():
     with open(path, "rb") as f:
         back = f.read()
     assert back == data, "read-back bytes differ from LINE"
+    assert len(back) == len(data), "read-back length %d != expected %d" % (len(back), len(data))
+    assert len(back) == 123, "entry.txt must be exactly 123 bytes, got %d" % len(back)
+    assert not back.endswith(b"\n") and not back.endswith(b"\r"), "entry.txt must not end with a newline"
+    assert back == back.strip(), "entry.txt must not start or end with whitespace"
     mode = stat.S_IMODE(os.stat(path).st_mode)
     assert mode == 0o644, "entry.txt mode must be 0644, got %o" % mode
     text = back.decode("utf-8")
